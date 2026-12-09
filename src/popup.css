@@ -63,6 +63,7 @@ header {
     display: inline-block;
 }
 #corner-buttons a:hover {
+    /* https://angel-rs.github.io/css-color-filter-generator/ */
     filter: brightness(0) saturate(100%) invert(41%) sepia(7%) saturate(13%) hue-rotate(1deg) brightness(91%) contrast(84%);
 }
 
@@ -283,4 +284,43 @@ body.ios-safari #corner-buttons, body.android #corner-buttons {
 @font-face {
     font-family: "Chunk-Five";
     src: url("./fonts/Chunk.ttf");
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+    }
+
+    body {
+        background-color: #333;
+        color: #fefefe;
+    }
+
+    #title-type {
+        filter: invert(0.85);
+    }
+
+    #corner-buttons a {
+        filter: invert(0.85);
+    }
+    #corner-buttons a:hover {
+        /* #fff from https://angel-rs.github.io/css-color-filter-generator/ */
+        filter: brightness(0) saturate(100%) invert(100%) sepia(25%) saturate(27%) hue-rotate(333deg) brightness(111%) contrast(100%);
+    }
+
+    #enabled-control {
+        background: #444;
+        border-color: #666;
+    }
+    #enabled-control:hover {
+        background: #555;
+    }
+
+    #cta-link {
+        color: #ddd;
+        text-decoration: none;
+    }
+    #cta-link:hover, #cta-link:focus-visible {
+        color: #fff;
+    }
 }
