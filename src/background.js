@@ -19,16 +19,19 @@ import managed from "./lib/managed.js";
 import platform from "./lib/platform.js";
 import storage from "./lib/storage.js";
 import { openWelcomePageMaybe } from "./lib/bgUtils.js";
-import { debounce, getPlatformInfo, shouldShowPermissionsPrompt, syncRulesets } from "./lib/utils.js";
+import { debounce, getPlatformOs, shouldShowPermissionsPrompt, syncRulesets } from "./lib/utils.js";
 
 let ext = {
   initialized: false,
   isFirstRun: false,
   isUpdate: false,
-  startTime: new Date(),
+  startTime: Date.now(),
   showPermissionsPrompt: false,
 };
 
+/**
+ * @param {Object} userPrefs
+ */
 let syncState = debounce(async function (userPrefs) {
   // we don't want to proceed if saving to extension storage fails
   await storage.saveStore({
@@ -181,9 +184,9 @@ async function init() {
     }
   }
 
-  let platformInfo = await getPlatformInfo();
+  let os = await getPlatformOs();
   // Add warning to toolbar icon on macOS Safari when the extension lacks permissions for Google AND Bing
-  if ((platform.platform == "safari") && (platformInfo.os != "ios")) {
+  if ((platform.platform == "safari") && (os != "ios")) {
     chrome.permissions.onAdded.addListener(onPermissionsChange);
     chrome.permissions.onRemoved.addListener(onPermissionsChange);
     await onPermissionsChange();

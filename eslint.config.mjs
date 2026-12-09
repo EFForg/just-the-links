@@ -71,13 +71,13 @@ export default defineConfig([
     }
   },
   {
-    files: ["src/**"],
+    files: ["src/**", "dist/*/**"],
     languageOptions: {
       globals: {
         ...globals.browser,
         ...globals.webextensions,
       },
-      ecmaVersion: 2017
+      ecmaVersion: 2022
     }
   },
   {

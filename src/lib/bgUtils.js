@@ -16,7 +16,7 @@
  */
 
 import platform from "./platform.js";
-import { hasHostPermissions, getPlatformInfo } from "./utils.js";
+import { hasHostPermissions, getPlatformOs } from "./utils.js";
 
 let WELCOME_PAGE_URLS = {
   basic: "https://supporters.eff.org/donate/thanks-installing-just-the-links",
@@ -29,9 +29,9 @@ async function openWelcomePageMaybe() {
     let has_google_bing_permissions = await hasHostPermissions();
 
     if (!has_google_bing_permissions) {
-      let platformInfo = await getPlatformInfo();
+      let os = await getPlatformOs();
 
-      if (platformInfo.os == "ios") {
+      if (os == "ios") {
         chrome.tabs.create({ url: WELCOME_PAGE_URLS.ios });
       } else {
         chrome.tabs.create({ url: WELCOME_PAGE_URLS.macos });
@@ -39,8 +39,8 @@ async function openWelcomePageMaybe() {
     }
 
   } else {
-    let platformInfo = await getPlatformInfo();
-    if (platformInfo.os != "android") {
+    let os = await getPlatformOs();
+    if (os != "android") {
       chrome.tabs.create({ url: WELCOME_PAGE_URLS.basic });
     }
   }

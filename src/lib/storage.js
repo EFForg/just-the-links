@@ -62,6 +62,9 @@ let readFromStorageWithRetrying = (function () {
   return _tryReading;
 }());
 
+/**
+ * @returns {Promise<?Object>}
+ */
 function getStore(keys) {
   return new Promise(resolve => readFromStorageWithRetrying(keys, resolve));
 }

@@ -34,6 +34,8 @@ async function syncRulesets(state) {
 
 /**
  * Check if extension has all requested host permissions
+ *
+ * @returns {Promise<Boolean>}
  */
 async function hasHostPermissions() {
   let has_google_bing_permissions = await chrome.permissions.contains({ origins: HOST_PERMISSIONS });
@@ -41,9 +43,11 @@ async function hasHostPermissions() {
 }
 
 /**
- * Check if extension has host permissions for the active tab
- * Only called on Safari
- * Returns the active tab's URL if the extension has host permission for it, returns false otherwise
+ * Used to check if extension has host permissions for the active tab.
+ *
+ * Returns the active tab's URL if the extension has permissions.
+ *
+ * @returns {Promise<(String|false)>} Resolves with URL or `false`
  */
 async function getActiveTabUrl() {
   let tabs = await chrome.tabs.query({
@@ -52,14 +56,17 @@ async function getActiveTabUrl() {
   });
 
   // tab.url requires the 'tabs' permission or a matching host permission
-  // NOTE: update logic if 'tabs' permission is ever added to manifest
-  if (!tabs || !tabs[0] || !tabs[0].url) {
-    return false;
-  } else {
+  // NOTE: update Safari logic if 'tabs' permission is ever added to manifest
+  if (tabs && tabs[0] && tabs[0].url) {
     return tabs[0].url;
+  } else {
+    return false;
   }
 }
 
+/**
+ * @returns {Promise<Boolean>}
+ */
 async function shouldShowPermissionsPrompt() {
   let has_host_permissions = await hasHostPermissions();
   let has_active_tab_permissions = await getActiveTabUrl();
@@ -67,21 +74,31 @@ async function shouldShowPermissionsPrompt() {
   return !has_host_permissions && !has_active_tab_permissions;
 }
 
-async function getPlatformInfo() {
+/**
+ * @returns {Promise<String>}
+ */
+async function getPlatformOs() {
   let info = await chrome.runtime.getPlatformInfo();
-  return info;
+  return info.os;
 }
 
 function cloneObj(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
 
+/**
+ * @returns {Boolean}
+ */
 function isObject(obj) {
   let type = typeof obj;
   return type === 'function' || type === 'object' && !!obj;
 }
 
-// from Underscore v1.6.0
+/**
+ * From Underscore v1.6.0
+ *
+ * @returns {Function}
+ */
 function debounce(func, wait, immediate) {
   let timeout, args, context, timestamp, result;
 
@@ -118,9 +135,9 @@ function debounce(func, wait, immediate) {
 export {
   cloneObj,
   debounce,
-  getPlatformInfo,
-  hasHostPermissions,
   getActiveTabUrl,
+  getPlatformOs,
+  hasHostPermissions,
   isObject,
   shouldShowPermissionsPrompt,
   syncRulesets,

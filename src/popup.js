@@ -18,7 +18,7 @@
 import managed from "./lib/managed.js";
 import platform from "./lib/platform.js";
 import storage from "./lib/storage.js";
-import { cloneObj, getPlatformInfo, getActiveTabUrl, hasHostPermissions } from "./lib/utils.js";
+import { cloneObj, getPlatformOs, getActiveTabUrl, hasHostPermissions } from "./lib/utils.js";
 
 let DEFAULT_STATE = {
   enabled: true
@@ -28,8 +28,8 @@ let active_status = chrome.i18n.getMessage('popup_status_enabled'),
   inactive_status = chrome.i18n.getMessage('popup_status_disabled');
 
 document.addEventListener("DOMContentLoaded", async function () {
-  let toggle = document.getElementById("enabled"),
-    enabledSummary = document.getElementById("enabled-summary");
+  let toggle = /** @type {HTMLInputElement} */ (document.getElementById("enabled")),
+    enabledSummary = /** @type {HTMLSpanElement} */ (document.getElementById("enabled-summary"));
 
   // Popup starts with the default state but the actual state (if it exists)
   // is layered on as soon as we get it from extension storage
@@ -38,6 +38,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   async function renderState() {
     toggle.checked = currentState.enabled;
     enabledSummary.textContent = (currentState.enabled ? active_status : inactive_status);
+
     if (platform.platform == "safari" && currentState.enabled) {
       let has_google_bing_permissions = await hasHostPermissions();
       if (!has_google_bing_permissions) {
@@ -95,8 +96,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
 
     let is_safari = (platform.platform == "safari");
-    let platformInfo = await getPlatformInfo();
-    let is_ios = platformInfo.os == "ios";
+    let os = await getPlatformOs();
 
     if (is_safari) {
       let has_google_bing_permissions = await hasHostPermissions();
@@ -108,8 +108,9 @@ document.addEventListener("DOMContentLoaded", async function () {
           chrome.action.setBadgeText({ text: "" });
         } else {
           document.body.classList.add("permissions-prompt");
-          if (!is_ios) {
-            document.getElementById("permissions-button").addEventListener("click", function () {
+          if (os != "ios") {
+            let button = /** @type {HTMLButtonElement} */ (document.getElementById("permissions-button"));
+            button.addEventListener("click", function () {
               chrome.runtime.sendNativeMessage(
                 "org.EFF.just-links.Extension",
                 "openExtensionSettingsPage"
@@ -120,11 +121,11 @@ document.addEventListener("DOMContentLoaded", async function () {
       }
     }
 
-    if (is_safari && is_ios) {
+    if (is_safari && os == "ios") {
       document.body.classList.add("ios-safari");
     }
 
-    if (platformInfo.os == "android") {
+    if (os == "android") {
       document.body.classList.add("android");
     }
 

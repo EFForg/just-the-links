@@ -19,7 +19,7 @@
  * Loads and inserts i18n strings into matching elements.
  */
 function loadI18nStrings() {
-  let els = document.querySelectorAll("[class^='i18n_']");
+  let els = /** @type NodeListOf<HTMLElement> */ (document.querySelectorAll("[class^='i18n_']"));
 
   // replace element contents by their class names
   for (let el of els) {
@@ -27,8 +27,10 @@ function loadI18nStrings() {
       prop = ("innerHTML" in el ? "innerHTML" : "textContent");
 
     // get chrome.i18n placeholders, if any
-    let placeholders = el.dataset.i18n_contents_placeholders;
-    placeholders = (placeholders ? placeholders.split("@@") : []);
+    let placeholders = [];
+    if (el.dataset.i18n_contents_placeholders) {
+      placeholders = el.dataset.i18n_contents_placeholders.split("@@");
+    }
 
     // placeholders could themselves be i18n locale strings
     placeholders = placeholders.map(ph => {
@@ -52,10 +54,9 @@ function loadI18nStrings() {
   ];
 
   // get all the elements that contain one or more of these attributes
-  els = document.querySelectorAll(
+  els = /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll(
     // for example: "[placeholder^='i18n_'], [title^='i18n_']"
-    "[" + ATTRS.join("^='i18n_'], [") + "^='i18n_']"
-  );
+    "[" + ATTRS.join("^='i18n_'], [") + "^='i18n_']"));
 
   // for each element
   for (let el of els) {
@@ -64,20 +65,20 @@ function loadI18nStrings() {
       // get the translation message key
       let key = el.getAttribute(attr_type);
 
-      // attribute exists
-      if (key) {
-        // remove the i18n_ prefix
-        key = key.startsWith("i18n_") && key.slice(5);
-      }
-
-      if (!key) {
+      // if attribute exists and starts with expected prefix then
+      if (!key || !key.startsWith("i18n_")) {
         continue;
       }
 
-      // get chrome.i18n placeholders, if any
+      // remove the i18n_ prefix
+      key = key.slice(5);
+
+      // and get chrome.i18n placeholders, if any
       // TODO multiple attributes are not supported
-      let placeholders = el.dataset.i18n_attribute_placeholders;
-      placeholders = (placeholders ? placeholders.split("@@") : []);
+      let placeholders = [];
+      if (el.dataset.i18n_attribute_placeholders) {
+        placeholders = el.dataset.i18n_attribute_placeholders.split("@@");
+      }
 
       // update the attribute with the result of a translation lookup by KEY
       el.setAttribute(attr_type, chrome.i18n.getMessage(key, placeholders));
