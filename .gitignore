@@ -1,0 +1,18 @@
+# Vim swap files
+*.sw?
+
+# macOS cruft
+.DS_Store
+
+# npm packages
+node_modules
+
+# Chrome cruft
+src/_metadata
+
+# Xcode user data
+safari/Just the Links — EFF's AI Overview Blocker/Just the Links — EFF's AI Overview Blocker.xcodeproj/xcuserdata
+safari/Just the Links — EFF's AI Overview Blocker/Just the Links — EFF's AI Overview Blocker.xcodeproj/project.xcworkspace/xcuserdata
+
+# builds folder
+dist/

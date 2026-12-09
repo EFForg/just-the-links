@@ -1,0 +1,286 @@
+/*
+ * This file is part of Just the Links
+ * Copyright (C) 2026 Electronic Frontier Foundation
+ *
+ * Just the Links is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3 as
+ * published by the Free Software Foundation.
+ *
+ * Just the Links is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with Just the Links.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+body {
+    box-sizing: border-box;
+    background: #fefefe;
+    color: #333;
+    font-family: helvetica, arial, sans-serif;
+    font-size: 16px;
+    margin: 0;
+    padding: 0 20px;
+    min-width: 420px;
+}
+
+header {
+    display: flex;
+    color: #505050;
+    font-size: 16px;
+    margin-bottom: 5px;
+    padding: 10px 0;
+}
+
+#logo-div {
+    width: 48px;
+    display: flex;
+}
+#logo-div, #title-div {
+    padding-top: 4px;
+}
+#title-div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    margin: 2px 10px 0 10px;
+    line-height: 0.9;
+    @supports (-moz-appearance:none) { /* Firefox */
+        line-height: 0.8;
+    }
+}
+#title-type {
+    height: 35px;
+}
+
+#corner-buttons {
+    margin-top: 7px;
+}
+#corner-buttons a {
+    display: inline-block;
+}
+#corner-buttons a:hover {
+    filter: brightness(0) saturate(100%) invert(41%) sepia(7%) saturate(13%) hue-rotate(1deg) brightness(91%) contrast(84%);
+}
+
+#enabled-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: #f6f6f6;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    gap: 20px;
+}
+#enabled-control:hover {
+    background: #f2f2f2;
+}
+#enabled-label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-width: 240px;
+}
+#enabled-summary {
+    font-size: 14px;
+    font-weight: normal;
+    font-style: italic;
+}
+
+/* Toggle styling based on https://www.geeksforgeeks.org/css/how-to-create-toggle-switch-by-using-html-and-css/  */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+}
+.switch input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+.switch input:focus-visible + .slider {
+    /* https://css-tricks.com/copy-the-browsers-native-focus-styles/ */
+    outline: 2px auto Highlight;
+    outline: 2px auto -webkit-focus-ring-color;
+    outline-offset: 2px;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    background: #ccc;
+    border-radius: 24px;
+    width: 100%;
+    height: 100%;
+    transition: background-color 0.3s ease;
+}
+.slider::before {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.3s;
+}
+.preload .slider, .preload .slider::before {
+    transition: none;
+}
+.switch input:checked + .slider {
+    background: #eb1414;
+}
+.switch input:checked + .slider::before {
+    transform: translateX(22px);
+}
+
+footer {
+    font-size: 14px;
+    padding: 15px 0;
+    text-align: center;
+}
+#cta-link {
+    color: #333;
+    text-decoration: none;
+}
+#cta-link:hover, #cta-link:focus-visible {
+    color: #666666;
+}
+#cta-icon {
+    vertical-align: middle;
+    height: 16px;
+    width: 16px;
+}
+#cta-text {
+    text-decoration: underline;
+    margin-left: 5px;
+}
+
+#permissions-header {
+    text-align: center;
+    padding-bottom: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+#permissions-button {
+    width: fit-content;
+    margin-top: 20px;
+    margin-bottom: 15px;
+    font-size: 1em;
+    background-color: #dd0000;
+    color: white;
+    padding: 15px 20px;
+    text-transform: uppercase;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    align-self: center;
+    font-weight: bold;
+}
+#permissions-button:hover {
+    background-color: #ce0000;
+}
+body.ios-safari #permissions-button {
+    display: none;
+}
+
+#permissions-privacy {
+    display: block;
+    font-size: 12px;
+    font-style: italic;
+}
+body.permissions-prompt #enabled-control {
+    display: none;
+}
+#permissions-text {
+    display: none;
+    flex-direction: column;
+    text-align: center;
+    padding: 10px 4px;
+    align-items: center;
+}
+body.permissions-prompt #permissions-text {
+    display: flex;
+}
+body.permissions-prompt footer {
+    display: none;
+}
+.instruction-steps {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    gap: 8px;
+}
+.instruction-step {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+.step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 16px;
+    border: 2px solid;
+}
+.step-content {
+    display: flex;
+    flex-direction: column;
+}
+.step-description.ios {
+    display: none;
+}
+body.ios-safari .step-description.ios {
+    display: block;
+}
+body.ios-safari .step-description.macos {
+    display: none;
+}
+
+/* Mobile styling */
+body.ios-safari, body.android {
+    min-width: unset;
+    font-size: 18px;
+    flex-direction: column;
+    gap: 30px;
+    min-height: 100vh;
+    justify-content: space-between;
+    display: flex;
+    flex-direction: column;
+}
+body.ios-safari footer, body.android footer, body.ios-safari #enabled-summary, body.android #enabled-summary {
+    font-size: 16px;
+}
+body.ios-safari.permissions-prompt {
+    justify-content: unset;
+    gap: 10px;
+}
+body.ios-safari.permissions-prompt #permissions-header {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+body.ios-safari #corner-buttons, body.android #corner-buttons {
+    display: flex;
+    align-items: center;
+}
+
+@font-face {
+    font-family: "Chunk-Five";
+    src: url("./fonts/Chunk.ttf");
+}

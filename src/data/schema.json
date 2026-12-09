@@ -1,0 +1,15 @@
+{
+    "type": "object",
+    "properties": {
+        "removePopupToggle": {
+            "title": "Remove functionality toggle from popup",
+            "description": "If set to false then remove the toggle that lets you disable extension functionality from the extension popup.",
+            "type": "boolean"
+        },
+        "showIntroPage": {
+            "title": "Show intro page",
+            "description": "If set to false then do not open the new user intro page upon install.",
+            "type": "boolean"
+        }
+    }
+}

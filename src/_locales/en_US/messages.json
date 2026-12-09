@@ -1,0 +1,78 @@
+{
+    "name": {
+        "message": "Just the Links — EFF's AI Overview Blocker",
+        "description": "The name of this extension. LIMITED TO 45 CHARACTERS."
+    },
+    "short_name": {
+        "message": "Just the Links",
+        "description": "Shorter name variant"
+    },
+    "description": {
+        "message": "Block AI search summaries on Google and Bing. Made by member-supported digital rights nonprofit EFF.",
+        "description": "Extension description used by browsers and extension store websites. LIMITED TO 112 CHARACTERS."
+    },
+    "popup_eff_link": {
+        "message": "Electronic Frontier Foundation homepage",
+        "description": "Accessibility text for the EFF logo link in the popup"
+    },
+    "popup_help_button": {
+        "message": "Help",
+        "description": "Accessibility text for the question mark icon in the popup"
+    },
+    "popup_heading": {
+        "message": "Block AI Search Summaries",
+        "description": "Heading in the popup"
+    },
+    "popup_status_enabled": {
+        "message": "Active on Google and Bing",
+        "description": "Subheading in the popup"
+    },
+    "popup_status_disabled": {
+        "message": "Inactive on Google and Bing",
+        "description": "Subheading in the popup"
+    },
+    "popup_status_bing_enabled": {
+        "message": "Active on Bing; Inactive on Google",
+        "description": "Subheading in the popup. Shown on Safari when only Bing host permissions have been granted"
+    },
+    "popup_status_google_enabled": {
+        "message": "Active on Google; Inactive on Bing",
+        "description": "Subheading in the popup. Shown on Safari when only Google host permissions have been granted"
+    },
+    "popup_donate": {
+        "message": "Donate to EFF—a nonprofit defending your rights online",
+        "description": "A link in the popup footer"
+    },
+    "safari_popup_permissions_header": {
+        "message": "Additional permissions required to block AI search summaries",
+        "description": "Shown in the popup and intro page on Safari before being granted permissions to run on all websites"
+    },
+    "safari_popup_permissions_step_1_ios": {
+        "message": "Open the \"Settings\" app",
+        "description": "Shown in the popup on Safari before being granted permissions for all websites on iOS"
+    },
+    "safari_popup_permissions_step_2_ios": {
+        "message": "Tap \"Apps\" > \"Safari\" > \"Extensions\" > \"Just the Links\"",
+        "description": "Shown in the popup on Safari before being granted permissions for all websites on iOS"
+    },
+    "safari_popup_permissions_step_3_ios": {
+        "message": "Under \"Permissions,\" set Google and Bing to \"Allow.\"",
+        "description": "Shown in the popup on Safari before being granted permissions for all websites on iOS"
+    },
+    "safari_popup_permissions_step_1_macos": {
+        "message": "Open extension settings with the button below",
+        "description": "Shown in the popup on Safari before being granted permissions for all websites on MacOS"
+    },
+    "safari_popup_permissions_step_2_macos": {
+        "message": "Click \"Edit Websites\"",
+        "description": "Shown in the popup on Safari before being granted permissions for all websites on MacOS"
+    },
+    "safari_popup_permissions_step_3_macos": {
+        "message": "Set Google and Bing to \"Allow\"",
+        "description": "Shown in the popup on Safari before being granted permissions for all websites on MacOS"
+    },
+    "safari_popup_settings_button": {
+        "message": "Open Safari Extensions Settings",
+        "description": "Button shown in popup and intro page on Safari (as well as in the macOS app)"
+    }
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+
+<!--
+ - This file is part of Just the Links
+ - Copyright (C) 2026 Electronic Frontier Foundation
+ -
+ - Just the Links is free software: you can redistribute it and/or modify
+ - it under the terms of the GNU General Public License version 3 as
+ - published by the Free Software Foundation.
+ -
+ - Just the Links is distributed in the hope that it will be useful,
+ - but WITHOUT ANY WARRANTY; without even the implied warranty of
+ - MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ - GNU General Public License for more details.
+ -
+ - You should have received a copy of the GNU General Public License
+ - along with Just the Links.  If not, see <http://www.gnu.org/licenses/>.
+ -->
+
+<html class="preload" style="visibility:hidden; overflow:hidden">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link type="text/css" media="screen" href="popup.css" rel="stylesheet" />
+    <script type="module" src="lib/utils.js"></script>
+    <script type="module" src="lib/i18n.js"></script>
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <header>
+      <div id="logo-div">
+        <img src="./images/lynx.svg" width="48" alt="">
+      </div>
+      <div id="title-div">
+        <a href="https://www.eff.org/" target="_blank"><img src="./images/EFF-red.svg" width="48" alt="i18n_popup_eff_link"></a>
+        <img id="title-type" src="./images/title-type.svg" alt="i18n_short_name">
+      </div>
+      <div id="corner-buttons">
+        <a id="help" title="Help" href='https://www.eff.org/pages/just-links#faq' target="_blank"><img width="25" src="./images/help.svg" alt="i18n_popup_help_button"></a>
+      </div>
+    </header>
+
+    <label id="enabled-control" for="enabled">
+      <div id="enabled-label">
+        <span class="i18n_popup_heading"></span>
+        <span id="enabled-summary" class="i18n_popup_status_enabled"></span>
+      </div>
+      <span class="switch">
+        <input type="checkbox" id="enabled" checked>
+        <span class="slider"></span>
+      </span>
+    </label>
+
+    <div id="permissions-text">
+      <div id="permissions-header" class="i18n_safari_popup_permissions_header"></div>
+      <div class="instruction-steps">
+          <div class="instruction-step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                  <div class="i18n_safari_popup_permissions_step_1_macos step-description macos"></div>
+                  <div class="i18n_safari_popup_permissions_step_1_ios step-description ios"></div>
+              </div>
+          </div>
+          <div class="instruction-step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                  <div class="i18n_safari_popup_permissions_step_2_macos step-description macos"></div>
+                  <div class="i18n_safari_popup_permissions_step_2_ios step-description ios"></div>
+              </div>
+          </div>
+          <div class="instruction-step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                  <div class="i18n_safari_popup_permissions_step_3_macos step-description macos"></div>
+                  <div class="i18n_safari_popup_permissions_step_3_ios step-description ios"></div>
+              </div>
+          </div>
+      </div>
+      <button class="i18n_safari_popup_settings_button" id="permissions-button"></button>
+    </div>
+
+    <footer>
+      <a id="cta-link" href="https://www.eff.org/jtltp" target="_blank">
+        <img id="cta-icon" src="images/heart.svg" alt=""><span id="cta-text" class="i18n_popup_donate"></span>
+      </a>
+    </footer>
+  </body>
+</html>

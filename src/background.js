@@ -1,0 +1,197 @@
+/*
+ * This file is part of Just the Links
+ * Copyright (C) 2026 Electronic Frontier Foundation
+ *
+ * Just the Links is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3 as
+ * published by the Free Software Foundation.
+ *
+ * Just the Links is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with Just the Links.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+import managed from "./lib/managed.js";
+import platform from "./lib/platform.js";
+import storage from "./lib/storage.js";
+import { openWelcomePageMaybe } from "./lib/bgUtils.js";
+import { debounce, getPlatformInfo, shouldShowPermissionsPrompt, syncRulesets } from "./lib/utils.js";
+
+let ext = {
+  initialized: false,
+  isFirstRun: false,
+  isUpdate: false,
+  startTime: new Date(),
+  showPermissionsPrompt: false,
+};
+
+let syncState = debounce(async function (userPrefs) {
+  // we don't want to proceed if saving to extension storage fails
+  await storage.saveStore({
+    userPrefs
+  });
+
+  await syncRulesets(userPrefs);
+
+  // reload if on Google or Bing
+  chrome.tabs.query({
+    active: true,
+    lastFocusedWindow: true
+  }, function (tabs) {
+    // if URL is present, it must be a page we have host permissions on
+    if (tabs && tabs[0] && tabs[0].url) {
+      let url = tabs[0].url,
+        google = url.startsWith('https://www.google.com/'),
+        bing = url.startsWith('https://www.bing.com/');
+
+      if (google || bing) {
+        let urlObj = new URL(url);
+
+        if (!userPrefs.enabled) {
+          let params = new URLSearchParams(urlObj.search);
+          if (google) {
+            params.delete('tbs');
+          } else if (bing) {
+            params.delete('noAI');
+          }
+          urlObj.search = params.toString();
+        }
+
+        chrome.tabs.update(tabs[0].id, { url: urlObj.toString() });
+      }
+    }
+  });
+
+}, 1000);
+
+function onMessage(request, sender, sendResponse) {
+  if (!sender.origin || (sender.origin.toLowerCase() + '/' !== chrome.runtime.getURL('').toLowerCase())) {
+    return sendResponse();
+  }
+
+  if (!ext.initialized) {
+    if ((Date.now() - ext.startTime) > 15000) {
+      // too much time elapsed for this to be a normal initialization,
+      // give up to avoid an infinite loop
+      console.error("Initialization failed");
+      return sendResponse();
+    }
+    setTimeout(function () {
+      onMessage(request, sender, sendResponse);
+    }, 50);
+    // indicate this is an async response to chrome.runtime.onMessage
+    return true;
+  }
+
+  switch (request.type) {
+
+  case "syncState": {
+    if (chrome.storage.managed) {
+      managed.getStore(["removePopupToggle"]).then(managedStore => {
+        if (!managedStore || !managedStore.removePopupToggle) {
+          syncState(request.state);
+        }
+        sendResponse();
+      });
+
+      // indicate this is an async response to chrome.runtime.onMessage
+      return true;
+    }
+
+    syncState(request.state);
+    sendResponse();
+    break;
+  }
+
+  }
+}
+
+async function onPermissionsChange() {
+  let prev_value = ext.showPermissionsPrompt,
+    show_permissions_prompt = await shouldShowPermissionsPrompt();
+
+  ext.showPermissionsPrompt = show_permissions_prompt;
+
+  if (ext.showPermissionsPrompt) {
+    chrome.action.setBadgeBackgroundColor({ color: "#cc0000" });
+    chrome.action.setBadgeText({ text: "!" });
+  } else {
+    chrome.action.setBadgeText({ text: "" });
+  }
+
+  if (ext.initialized && (prev_value != ext.showPermissionsPrompt)) {
+    // close the popup if open so it doesn't show the incorrect nudge state
+    chrome.extension.getViews({ type: 'popup' }).forEach(win => win.close());
+  }
+}
+
+async function init() {
+  let version = chrome.runtime.getManifest().version,
+    prev_version = null;
+
+  let store = await storage.getStore(["extVersion", "userPrefs"]);
+  if (store) {
+    if (store.extVersion) {
+      prev_version = store.extVersion;
+    }
+
+    // new install
+    if (!prev_version) {
+      ext.isFirstRun = true;
+      await storage.saveStore({
+        extVersion: version
+      });
+
+    // upgrade
+    } else if (version != prev_version) {
+      ext.isUpdate = true;
+      await storage.saveStore({
+        extVersion: version
+      });
+    }
+
+  } else {
+    // failed to read from storage, don't open the welcome page
+    console.error("Failed to read from extension storage, try reinstalling to fix");
+  }
+
+  if (ext.isFirstRun) {
+    console.log("New installation");
+
+    let welcome_page_override = false;
+    if (chrome.storage.managed) {
+      let managedStore = await managed.getStore(["showIntroPage"], true);
+      if (managedStore && Object.hasOwn(managedStore, "showIntroPage")) {
+        welcome_page_override = !managedStore.showIntroPage;
+      }
+    }
+    if (!welcome_page_override) {
+      openWelcomePageMaybe();
+    }
+
+  } else if (ext.isUpdate) {
+    console.log("New version");
+
+    if (store && store.userPrefs) {
+      syncRulesets(store.userPrefs);
+    }
+  }
+
+  let platformInfo = await getPlatformInfo();
+  // Add warning to toolbar icon on macOS Safari when the extension lacks permissions for Google AND Bing
+  if ((platform.platform == "safari") && (platformInfo.os != "ios")) {
+    chrome.permissions.onAdded.addListener(onPermissionsChange);
+    chrome.permissions.onRemoved.addListener(onPermissionsChange);
+    await onPermissionsChange();
+  }
+
+  ext.initialized = true;
+}
+
+init();
+
+chrome.runtime.onMessage.addListener(onMessage);

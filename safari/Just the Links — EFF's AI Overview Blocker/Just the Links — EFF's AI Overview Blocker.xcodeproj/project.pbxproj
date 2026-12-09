@@ -1,0 +1,1076 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA17D55730A6520500B94311 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA17D55630A6520500B94311 /* AppDelegate.swift */; };
+		AA17D55930A6520500B94311 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA17D55830A6520500B94311 /* SceneDelegate.swift */; };
+		AA17D55C30A6520500B94311 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA17D55A30A6520500B94311 /* LaunchScreen.storyboard */; };
+		AA17D55F30A6520500B94311 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA17D55D30A6520500B94311 /* Main.storyboard */; };
+		AA17D56830A6520500B94311 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA17D56730A6520500B94311 /* AppDelegate.swift */; };
+		AA17D56B30A6520500B94311 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA17D56930A6520500B94311 /* Main.storyboard */; };
+		AA17D57230A6520500B94311 /* Just the Links — EFF's AI Overview Blocker Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AA17D57130A6520500B94311 /* Just the Links — EFF's AI Overview Blocker Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AA17D57C30A6520500B94311 /* Just the Links — EFF's AI Overview Blocker Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AA17D57B30A6520500B94311 /* Just the Links — EFF's AI Overview Blocker Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AA17D58130A6520500B94311 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = AA17D54630A6520300B94311 /* Main.html */; };
+		AA17D58230A6520500B94311 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = AA17D54630A6520300B94311 /* Main.html */; };
+		AA17D58330A6520500B94311 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = AA17D54830A6520300B94311 /* Icon.png */; };
+		AA17D58430A6520500B94311 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = AA17D54830A6520300B94311 /* Icon.png */; };
+		AA17D58530A6520500B94311 /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = AA17D54930A6520300B94311 /* Style.css */; };
+		AA17D58630A6520500B94311 /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = AA17D54930A6520300B94311 /* Style.css */; };
+		AA17D58730A6520500B94311 /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = AA17D54A30A6520300B94311 /* Script.js */; };
+		AA17D58830A6520500B94311 /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = AA17D54A30A6520300B94311 /* Script.js */; };
+		AA17D58930A6520500B94311 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA17D54B30A6520300B94311 /* ViewController.swift */; };
+		AA17D58A30A6520500B94311 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA17D54B30A6520300B94311 /* ViewController.swift */; };
+		AA17D58B30A6520500B94311 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA17D54C30A6520500B94311 /* Assets.xcassets */; };
+		AA17D58C30A6520500B94311 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA17D54C30A6520500B94311 /* Assets.xcassets */; };
+		AA17D58D30A6520500B94311 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA17D54E30A6520500B94311 /* SafariWebExtensionHandler.swift */; };
+		AA17D58E30A6520500B94311 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA17D54E30A6520500B94311 /* SafariWebExtensionHandler.swift */; };
+		AA17D5AA30A6520500B94311 /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = AA17D5A030A6520500B94311 /* popup.js */; };
+		AA17D5AB30A6520500B94311 /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = AA17D5A130A6520500B94311 /* background.js */; };
+		AA17D5AC30A6520500B94311 /* images in Resources */ = {isa = PBXBuildFile; fileRef = AA17D5A230A6520500B94311 /* images */; };
+		AA17D5AD30A6520500B94311 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = AA17D5A330A6520500B94311 /* popup.html */; };
+		AA17D5AF30A6520500B94311 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = AA17D5A530A6520500B94311 /* manifest.json */; };
+		AA17D5B030A6520500B94311 /* lib in Resources */ = {isa = PBXBuildFile; fileRef = AA17D5A630A6520500B94311 /* lib */; };
+		AA17D5B130A6520500B94311 /* dnr in Resources */ = {isa = PBXBuildFile; fileRef = AA17D5A730A6520500B94311 /* dnr */; };
+		AA17D5B230A6520500B94311 /* popup.css in Resources */ = {isa = PBXBuildFile; fileRef = AA17D5A830A6520500B94311 /* popup.css */; };
+		AA17D5B330A6520500B94311 /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = AA17D5A930A6520500B94311 /* fonts */; };
+		AA17D5B430A6520500B94311 /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = AA17D5A030A6520500B94311 /* popup.js */; };
+		AA17D5B530A6520500B94311 /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = AA17D5A130A6520500B94311 /* background.js */; };
+		AA17D5B630A6520500B94311 /* images in Resources */ = {isa = PBXBuildFile; fileRef = AA17D5A230A6520500B94311 /* images */; };
+		AA17D5B730A6520500B94311 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = AA17D5A330A6520500B94311 /* popup.html */; };
+		AA17D5B930A6520500B94311 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = AA17D5A530A6520500B94311 /* manifest.json */; };
+		AA17D5BA30A6520500B94311 /* lib in Resources */ = {isa = PBXBuildFile; fileRef = AA17D5A630A6520500B94311 /* lib */; };
+		AA17D5BB30A6520500B94311 /* dnr in Resources */ = {isa = PBXBuildFile; fileRef = AA17D5A730A6520500B94311 /* dnr */; };
+		AA17D5BC30A6520500B94311 /* popup.css in Resources */ = {isa = PBXBuildFile; fileRef = AA17D5A830A6520500B94311 /* popup.css */; };
+		AA17D5BD30A6520500B94311 /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = AA17D5A930A6520500B94311 /* fonts */; };
+		AA3F115830A687B600C58733 /* eff-logo.svg in Resources */ = {isa = PBXBuildFile; fileRef = AA3F115730A687B600C58733 /* eff-logo.svg */; };
+		AA3F115930A687B600C58733 /* eff-logo.svg in Resources */ = {isa = PBXBuildFile; fileRef = AA3F115730A687B600C58733 /* eff-logo.svg */; };
+		AA3F116B30A6A8FD00C58733 /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = AA3F116A30A6A8CD00C58733 /* fonts */; };
+		AA3F116C30A6A8FD00C58733 /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = AA3F116A30A6A8CD00C58733 /* fonts */; };
+		AA3F117630A7BD3D00C58733 /* _locales in Resources */ = {isa = PBXBuildFile; fileRef = AA3F117530A7BC9200C58733 /* _locales */; };
+		AA3F117730A7BD3D00C58733 /* _locales in Resources */ = {isa = PBXBuildFile; fileRef = AA3F117530A7BC9200C58733 /* _locales */; };
+		AA3F117C30B4B80A00C58733 /* safari-settings.png in Resources */ = {isa = PBXBuildFile; fileRef = AA3F117B30B4B80A00C58733 /* safari-settings.png */; };
+		AA3F117D30B4B80A00C58733 /* safari-settings.png in Resources */ = {isa = PBXBuildFile; fileRef = AA3F117B30B4B80A00C58733 /* safari-settings.png */; };
+		AAC4394F30B0F530002F043F /* JtL-Logo.svg in Resources */ = {isa = PBXBuildFile; fileRef = AAC4394E30B0F530002F043F /* JtL-Logo.svg */; };
+		AAC4395030B0F530002F043F /* JtL-Logo.svg in Resources */ = {isa = PBXBuildFile; fileRef = AAC4394E30B0F530002F043F /* JtL-Logo.svg */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AA17D57330A6520500B94311 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA17D54030A6520300B94311 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA17D57030A6520500B94311;
+			remoteInfo = "Just the Links — EFF's AI Overview Blocker Extension (iOS)";
+		};
+		AA17D57D30A6520500B94311 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA17D54030A6520300B94311 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA17D57A30A6520500B94311;
+			remoteInfo = "Just the Links — EFF's AI Overview Blocker Extension (macOS)";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		AA17D59430A6520500B94311 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AA17D57230A6520500B94311 /* Just the Links — EFF's AI Overview Blocker Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA17D59B30A6520500B94311 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AA17D57C30A6520500B94311 /* Just the Links — EFF's AI Overview Blocker Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		AA17D54730A6520300B94311 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		AA17D54830A6520300B94311 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		AA17D54930A6520300B94311 /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		AA17D54A30A6520300B94311 /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		AA17D54B30A6520300B94311 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		AA17D54C30A6520500B94311 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AA17D54E30A6520500B94311 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		AA17D55330A6520500B94311 /* Just the Links — EFF's AI Overview Blocker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Just the Links — EFF's AI Overview Blocker.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA17D55630A6520500B94311 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		AA17D55830A6520500B94311 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		AA17D55B30A6520500B94311 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		AA17D55E30A6520500B94311 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		AA17D56030A6520500B94311 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AA17D56530A6520500B94311 /* Just the Links — EFF's AI Overview Blocker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Just the Links — EFF's AI Overview Blocker.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA17D56730A6520500B94311 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		AA17D56A30A6520500B94311 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		AA17D56C30A6520500B94311 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AA17D57130A6520500B94311 /* Just the Links — EFF's AI Overview Blocker Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Just the Links — EFF's AI Overview Blocker Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA17D57630A6520500B94311 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AA17D57B30A6520500B94311 /* Just the Links — EFF's AI Overview Blocker Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Just the Links — EFF's AI Overview Blocker Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA17D58030A6520500B94311 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AA17D5A030A6520500B94311 /* popup.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = popup.js; path = ../../../dist/safari/popup.js; sourceTree = "<group>"; };
+		AA17D5A130A6520500B94311 /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = background.js; path = ../../../dist/safari/background.js; sourceTree = "<group>"; };
+		AA17D5A230A6520500B94311 /* images */ = {isa = PBXFileReference; lastKnownFileType = folder; name = images; path = ../../../dist/safari/images; sourceTree = "<group>"; };
+		AA17D5A330A6520500B94311 /* popup.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = popup.html; path = ../../../dist/safari/popup.html; sourceTree = "<group>"; };
+		AA17D5A530A6520500B94311 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../../../dist/safari/manifest.json; sourceTree = "<group>"; };
+		AA17D5A630A6520500B94311 /* lib */ = {isa = PBXFileReference; lastKnownFileType = folder; name = lib; path = ../../../dist/safari/lib; sourceTree = "<group>"; };
+		AA17D5A730A6520500B94311 /* dnr */ = {isa = PBXFileReference; lastKnownFileType = folder; name = dnr; path = ../../../dist/safari/dnr; sourceTree = "<group>"; };
+		AA17D5A830A6520500B94311 /* popup.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = popup.css; path = ../../../dist/safari/popup.css; sourceTree = "<group>"; };
+		AA17D5A930A6520500B94311 /* fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; name = fonts; path = ../../../dist/safari/fonts; sourceTree = "<group>"; };
+		AA3F115730A687B600C58733 /* eff-logo.svg */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "eff-logo.svg"; sourceTree = "<group>"; };
+		AA3F116A30A6A8CD00C58733 /* fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; path = fonts; sourceTree = "<group>"; };
+		AA3F117530A7BC9200C58733 /* _locales */ = {isa = PBXFileReference; lastKnownFileType = folder; name = _locales; path = ../../../dist/safari/_locales; sourceTree = "<group>"; };
+		AA3F117B30B4B80A00C58733 /* safari-settings.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "safari-settings.png"; sourceTree = "<group>"; };
+		AAC4394E30B0F530002F043F /* JtL-Logo.svg */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "JtL-Logo.svg"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AA17D55030A6520500B94311 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA17D56230A6520500B94311 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA17D56E30A6520500B94311 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA17D57830A6520500B94311 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AA17D53F30A6520300B94311 = {
+			isa = PBXGroup;
+			children = (
+				AA17D54430A6520300B94311 /* Shared (App) */,
+				AA17D54D30A6520500B94311 /* Shared (Extension) */,
+				AA17D55530A6520500B94311 /* iOS (App) */,
+				AA17D56630A6520500B94311 /* macOS (App) */,
+				AA17D57530A6520500B94311 /* iOS (Extension) */,
+				AA17D57F30A6520500B94311 /* macOS (Extension) */,
+				AA17D55430A6520500B94311 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AA17D54430A6520300B94311 /* Shared (App) */ = {
+			isa = PBXGroup;
+			children = (
+				AA17D54B30A6520300B94311 /* ViewController.swift */,
+				AA17D54C30A6520500B94311 /* Assets.xcassets */,
+				AA17D54530A6520300B94311 /* Resources */,
+			);
+			path = "Shared (App)";
+			sourceTree = "<group>";
+		};
+		AA17D54530A6520300B94311 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AAC4394E30B0F530002F043F /* JtL-Logo.svg */,
+				AA3F116A30A6A8CD00C58733 /* fonts */,
+				AA3F117B30B4B80A00C58733 /* safari-settings.png */,
+				AA3F115730A687B600C58733 /* eff-logo.svg */,
+				AA17D54630A6520300B94311 /* Main.html */,
+				AA17D54830A6520300B94311 /* Icon.png */,
+				AA17D54930A6520300B94311 /* Style.css */,
+				AA17D54A30A6520300B94311 /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		AA17D54D30A6520500B94311 /* Shared (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				AA17D59F30A6520500B94311 /* Resources */,
+				AA17D54E30A6520500B94311 /* SafariWebExtensionHandler.swift */,
+			);
+			path = "Shared (Extension)";
+			sourceTree = "<group>";
+		};
+		AA17D55430A6520500B94311 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA17D55330A6520500B94311 /* Just the Links — EFF's AI Overview Blocker.app */,
+				AA17D56530A6520500B94311 /* Just the Links — EFF's AI Overview Blocker.app */,
+				AA17D57130A6520500B94311 /* Just the Links — EFF's AI Overview Blocker Extension.appex */,
+				AA17D57B30A6520500B94311 /* Just the Links — EFF's AI Overview Blocker Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AA17D55530A6520500B94311 /* iOS (App) */ = {
+			isa = PBXGroup;
+			children = (
+				AA17D55630A6520500B94311 /* AppDelegate.swift */,
+				AA17D55830A6520500B94311 /* SceneDelegate.swift */,
+				AA17D55A30A6520500B94311 /* LaunchScreen.storyboard */,
+				AA17D55D30A6520500B94311 /* Main.storyboard */,
+				AA17D56030A6520500B94311 /* Info.plist */,
+			);
+			path = "iOS (App)";
+			sourceTree = "<group>";
+		};
+		AA17D56630A6520500B94311 /* macOS (App) */ = {
+			isa = PBXGroup;
+			children = (
+				AA17D56730A6520500B94311 /* AppDelegate.swift */,
+				AA17D56930A6520500B94311 /* Main.storyboard */,
+				AA17D56C30A6520500B94311 /* Info.plist */,
+			);
+			path = "macOS (App)";
+			sourceTree = "<group>";
+		};
+		AA17D57530A6520500B94311 /* iOS (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				AA17D57630A6520500B94311 /* Info.plist */,
+			);
+			path = "iOS (Extension)";
+			sourceTree = "<group>";
+		};
+		AA17D57F30A6520500B94311 /* macOS (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				AA17D58030A6520500B94311 /* Info.plist */,
+			);
+			path = "macOS (Extension)";
+			sourceTree = "<group>";
+		};
+		AA17D59F30A6520500B94311 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AA3F117530A7BC9200C58733 /* _locales */,
+				AA17D5A030A6520500B94311 /* popup.js */,
+				AA17D5A130A6520500B94311 /* background.js */,
+				AA17D5A230A6520500B94311 /* images */,
+				AA17D5A330A6520500B94311 /* popup.html */,
+				AA17D5A530A6520500B94311 /* manifest.json */,
+				AA17D5A630A6520500B94311 /* lib */,
+				AA17D5A730A6520500B94311 /* dnr */,
+				AA17D5A830A6520500B94311 /* popup.css */,
+				AA17D5A930A6520500B94311 /* fonts */,
+			);
+			name = Resources;
+			path = "Shared (Extension)";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA17D55230A6520500B94311 /* Just the Links — EFF's AI Overview Blocker (iOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA17D59530A6520500B94311 /* Build configuration list for PBXNativeTarget "Just the Links — EFF's AI Overview Blocker (iOS)" */;
+			buildPhases = (
+				AA17D54F30A6520500B94311 /* Sources */,
+				AA17D55030A6520500B94311 /* Frameworks */,
+				AA17D55130A6520500B94311 /* Resources */,
+				AA17D59430A6520500B94311 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA17D57430A6520500B94311 /* PBXTargetDependency */,
+			);
+			name = "Just the Links — EFF's AI Overview Blocker (iOS)";
+			packageProductDependencies = (
+			);
+			productName = "Just the Links — EFF's AI Overview Blocker (iOS)";
+			productReference = AA17D55330A6520500B94311 /* Just the Links — EFF's AI Overview Blocker.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AA17D56430A6520500B94311 /* Just the Links — EFF's AI Overview Blocker (macOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA17D59C30A6520500B94311 /* Build configuration list for PBXNativeTarget "Just the Links — EFF's AI Overview Blocker (macOS)" */;
+			buildPhases = (
+				AA17D56130A6520500B94311 /* Sources */,
+				AA17D56230A6520500B94311 /* Frameworks */,
+				AA17D56330A6520500B94311 /* Resources */,
+				AA17D59B30A6520500B94311 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA17D57E30A6520500B94311 /* PBXTargetDependency */,
+			);
+			name = "Just the Links — EFF's AI Overview Blocker (macOS)";
+			packageProductDependencies = (
+			);
+			productName = "Just the Links — EFF's AI Overview Blocker (macOS)";
+			productReference = AA17D56530A6520500B94311 /* Just the Links — EFF's AI Overview Blocker.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AA17D57030A6520500B94311 /* Just the Links — EFF's AI Overview Blocker Extension (iOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA17D59130A6520500B94311 /* Build configuration list for PBXNativeTarget "Just the Links — EFF's AI Overview Blocker Extension (iOS)" */;
+			buildPhases = (
+				AA17D56D30A6520500B94311 /* Sources */,
+				AA17D56E30A6520500B94311 /* Frameworks */,
+				AA17D56F30A6520500B94311 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Just the Links — EFF's AI Overview Blocker Extension (iOS)";
+			packageProductDependencies = (
+			);
+			productName = "Just the Links — EFF's AI Overview Blocker Extension (iOS)";
+			productReference = AA17D57130A6520500B94311 /* Just the Links — EFF's AI Overview Blocker Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		AA17D57A30A6520500B94311 /* Just the Links — EFF's AI Overview Blocker Extension (macOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA17D59830A6520500B94311 /* Build configuration list for PBXNativeTarget "Just the Links — EFF's AI Overview Blocker Extension (macOS)" */;
+			buildPhases = (
+				AA17D57730A6520500B94311 /* Sources */,
+				AA17D57830A6520500B94311 /* Frameworks */,
+				AA17D57930A6520500B94311 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Just the Links — EFF's AI Overview Blocker Extension (macOS)";
+			packageProductDependencies = (
+			);
+			productName = "Just the Links — EFF's AI Overview Blocker Extension (macOS)";
+			productReference = AA17D57B30A6520500B94311 /* Just the Links — EFF's AI Overview Blocker Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA17D54030A6520300B94311 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					AA17D55230A6520500B94311 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					AA17D56430A6520500B94311 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					AA17D57030A6520500B94311 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					AA17D57A30A6520500B94311 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+				};
+			};
+			buildConfigurationList = AA17D54330A6520300B94311 /* Build configuration list for PBXProject "Just the Links — EFF's AI Overview Blocker" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AA17D53F30A6520300B94311;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AA17D55430A6520500B94311 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA17D55230A6520500B94311 /* Just the Links — EFF's AI Overview Blocker (iOS) */,
+				AA17D56430A6520500B94311 /* Just the Links — EFF's AI Overview Blocker (macOS) */,
+				AA17D57030A6520500B94311 /* Just the Links — EFF's AI Overview Blocker Extension (iOS) */,
+				AA17D57A30A6520500B94311 /* Just the Links — EFF's AI Overview Blocker Extension (macOS) */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA17D55130A6520500B94311 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA17D58330A6520500B94311 /* Icon.png in Resources */,
+				AAC4394F30B0F530002F043F /* JtL-Logo.svg in Resources */,
+				AA3F117D30B4B80A00C58733 /* safari-settings.png in Resources */,
+				AA3F116B30A6A8FD00C58733 /* fonts in Resources */,
+				AA3F115930A687B600C58733 /* eff-logo.svg in Resources */,
+				AA17D55C30A6520500B94311 /* LaunchScreen.storyboard in Resources */,
+				AA17D58130A6520500B94311 /* Main.html in Resources */,
+				AA17D58730A6520500B94311 /* Script.js in Resources */,
+				AA17D58B30A6520500B94311 /* Assets.xcassets in Resources */,
+				AA17D55F30A6520500B94311 /* Main.storyboard in Resources */,
+				AA17D58530A6520500B94311 /* Style.css in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA17D56330A6520500B94311 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA17D58430A6520500B94311 /* Icon.png in Resources */,
+				AA3F115830A687B600C58733 /* eff-logo.svg in Resources */,
+				AA17D58630A6520500B94311 /* Style.css in Resources */,
+				AA17D56B30A6520500B94311 /* Main.storyboard in Resources */,
+				AA17D58830A6520500B94311 /* Script.js in Resources */,
+				AA3F117C30B4B80A00C58733 /* safari-settings.png in Resources */,
+				AA3F116C30A6A8FD00C58733 /* fonts in Resources */,
+				AAC4395030B0F530002F043F /* JtL-Logo.svg in Resources */,
+				AA17D58C30A6520500B94311 /* Assets.xcassets in Resources */,
+				AA17D58230A6520500B94311 /* Main.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA17D56F30A6520500B94311 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA17D5B630A6520500B94311 /* images in Resources */,
+				AA17D5BD30A6520500B94311 /* fonts in Resources */,
+				AA17D5B730A6520500B94311 /* popup.html in Resources */,
+				AA17D5B530A6520500B94311 /* background.js in Resources */,
+				AA17D5BA30A6520500B94311 /* lib in Resources */,
+				AA17D5BC30A6520500B94311 /* popup.css in Resources */,
+				AA17D5B930A6520500B94311 /* manifest.json in Resources */,
+				AA17D5B430A6520500B94311 /* popup.js in Resources */,
+				AA3F117630A7BD3D00C58733 /* _locales in Resources */,
+				AA17D5BB30A6520500B94311 /* dnr in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA17D57930A6520500B94311 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA17D5AC30A6520500B94311 /* images in Resources */,
+				AA17D5B330A6520500B94311 /* fonts in Resources */,
+				AA17D5AD30A6520500B94311 /* popup.html in Resources */,
+				AA17D5AB30A6520500B94311 /* background.js in Resources */,
+				AA17D5B030A6520500B94311 /* lib in Resources */,
+				AA17D5B230A6520500B94311 /* popup.css in Resources */,
+				AA17D5AF30A6520500B94311 /* manifest.json in Resources */,
+				AA17D5AA30A6520500B94311 /* popup.js in Resources */,
+				AA3F117730A7BD3D00C58733 /* _locales in Resources */,
+				AA17D5B130A6520500B94311 /* dnr in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AA17D54F30A6520500B94311 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA17D58930A6520500B94311 /* ViewController.swift in Sources */,
+				AA17D55730A6520500B94311 /* AppDelegate.swift in Sources */,
+				AA17D55930A6520500B94311 /* SceneDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA17D56130A6520500B94311 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA17D58A30A6520500B94311 /* ViewController.swift in Sources */,
+				AA17D56830A6520500B94311 /* AppDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA17D56D30A6520500B94311 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA17D58D30A6520500B94311 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA17D57730A6520500B94311 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA17D58E30A6520500B94311 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AA17D57430A6520500B94311 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA17D57030A6520500B94311 /* Just the Links — EFF's AI Overview Blocker Extension (iOS) */;
+			targetProxy = AA17D57330A6520500B94311 /* PBXContainerItemProxy */;
+		};
+		AA17D57E30A6520500B94311 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA17D57A30A6520500B94311 /* Just the Links — EFF's AI Overview Blocker Extension (macOS) */;
+			targetProxy = AA17D57D30A6520500B94311 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		AA17D54630A6520300B94311 /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				AA17D54730A6520300B94311 /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		AA17D55A30A6520500B94311 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				AA17D55B30A6520500B94311 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		AA17D55D30A6520500B94311 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				AA17D55E30A6520500B94311 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		AA17D56930A6520500B94311 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				AA17D56A30A6520500B94311 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		AA17D58F30A6520500B94311 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		AA17D59030A6520500B94311 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		AA17D59230A6520500B94311 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = TN5CGSQ94Z;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Just the Links — EFF's AI Overview Blocker Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 2026.12.14;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "org.EFF.just-links.Extension";
+				PRODUCT_NAME = "Just the Links — EFF's AI Overview Blocker Extension";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AA17D59330A6520500B94311 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = TN5CGSQ94Z;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Just the Links — EFF's AI Overview Blocker Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 2026.12.14;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "org.EFF.just-links.Extension";
+				PRODUCT_NAME = "Just the Links — EFF's AI Overview Blocker Extension";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AA17D59630A6520500B94311 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = TN5CGSQ94Z;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Just the Links";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2026.12.14;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "org.EFF.just-links";
+				PRODUCT_NAME = "Just the Links — EFF's AI Overview Blocker";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AA17D59730A6520500B94311 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = TN5CGSQ94Z;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Just the Links";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2026.12.14;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "org.EFF.just-links";
+				PRODUCT_NAME = "Just the Links — EFF's AI Overview Blocker";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AA17D59930A6520500B94311 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Just the Links — EFF's AI Overview Blocker Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26;
+				MARKETING_VERSION = 2026.12.14;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "org.EFF.just-links.Extension";
+				PRODUCT_NAME = "Just the Links — EFF's AI Overview Blocker Extension";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AA17D59A30A6520500B94311 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Just the Links — EFF's AI Overview Blocker Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26;
+				MARKETING_VERSION = 2026.12.14;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "org.EFF.just-links.Extension";
+				PRODUCT_NAME = "Just the Links — EFF's AI Overview Blocker Extension";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		AA17D59D30A6520500B94311 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Just the Links — EFF's AI Overview Blocker";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26;
+				MARKETING_VERSION = 2026.12.14;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "org.EFF.just-links";
+				PRODUCT_NAME = "Just the Links — EFF's AI Overview Blocker";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AA17D59E30A6520500B94311 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Just the Links — EFF's AI Overview Blocker";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26;
+				MARKETING_VERSION = 2026.12.14;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "org.EFF.just-links";
+				PRODUCT_NAME = "Just the Links — EFF's AI Overview Blocker";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AA17D54330A6520300B94311 /* Build configuration list for PBXProject "Just the Links — EFF's AI Overview Blocker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA17D58F30A6520500B94311 /* Debug */,
+				AA17D59030A6520500B94311 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA17D59130A6520500B94311 /* Build configuration list for PBXNativeTarget "Just the Links — EFF's AI Overview Blocker Extension (iOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA17D59230A6520500B94311 /* Debug */,
+				AA17D59330A6520500B94311 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA17D59530A6520500B94311 /* Build configuration list for PBXNativeTarget "Just the Links — EFF's AI Overview Blocker (iOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA17D59630A6520500B94311 /* Debug */,
+				AA17D59730A6520500B94311 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA17D59830A6520500B94311 /* Build configuration list for PBXNativeTarget "Just the Links — EFF's AI Overview Blocker Extension (macOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA17D59930A6520500B94311 /* Debug */,
+				AA17D59A30A6520500B94311 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA17D59C30A6520500B94311 /* Build configuration list for PBXNativeTarget "Just the Links — EFF's AI Overview Blocker (macOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA17D59D30A6520500B94311 /* Debug */,
+				AA17D59E30A6520500B94311 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AA17D54030A6520300B94311 /* Project object */;
+}

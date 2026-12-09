@@ -1,0 +1,62 @@
+{
+  "version": "2026.12.14",
+  "author": {
+    "email": "eff.software.projects@gmail.com"
+  },
+  "permissions": [
+    "declarativeNetRequestWithHostAccess",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://www.google.com/*",
+    "*://www.bing.com/*"
+  ],
+  "name": "__MSG_name__",
+  "short_name": "__MSG_short_name__",
+  "description": "__MSG_description__",
+  "default_locale": "en_US",
+  "manifest_version": 3,
+  "minimum_chrome_version": "121.0",
+  "background": {
+    "scripts": ["background.js"],
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "data_collection_permissions": {
+        "required": ["none"]
+      },
+      "strict_min_version": "128.0"
+    },
+    "gecko_android": {
+      "strict_min_version": "128.0"
+    }
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "google",
+        "enabled": true,
+        "path": "dnr/google-tbs1.json"
+      },
+      {
+        "id": "bing",
+        "enabled": true,
+        "path": "dnr/bing.json"
+      }
+    ]
+  },
+  "icons": {
+    "16": "images/lynx-16.png",
+    "32": "images/lynx-32.png",
+    "48": "images/lynx-48.png",
+    "64": "images/lynx-64.png",
+    "128": "images/lynx-128.png"
+  },
+  "action": {
+    "default_area": "navbar",
+    "default_popup": "popup.html",
+    "default_title": "__MSG_name__"
+  }
+}
