@@ -16,7 +16,6 @@
  */
 
 let RULESET_IDS = ["google", "bing"];
-let HOST_PERMISSIONS = ["*://www.bing.com/*", "*://www.google.com/*"];
 
 async function syncRulesets(state) {
   let enableRulesetIds = [];
@@ -33,45 +32,17 @@ async function syncRulesets(state) {
 }
 
 /**
- * Check if extension has all requested host permissions
+ * Returns already granted host permissions.
  *
- * @returns {Promise<Boolean>}
- */
-async function hasHostPermissions() {
-  let has_google_bing_permissions = await chrome.permissions.contains({ origins: HOST_PERMISSIONS });
-  return has_google_bing_permissions;
-}
-
-/**
- * Used to check if extension has host permissions for the active tab.
+ * Used to determine if we should badge the toolbar icon
+ * with an exclamation (macOS only), and if we should ask
+ * for host permissions in the popup UI.
  *
- * Returns the active tab's URL if the extension has permissions.
- *
- * @returns {Promise<(String|false)>} Resolves with URL or `false`
+ * @returns {Promise<Array<String>>}
  */
-async function getActiveTabUrl() {
-  let tabs = await chrome.tabs.query({
-    active: true,
-    lastFocusedWindow: true
-  });
-
-  // tab.url requires the 'tabs' permission or a matching host permission
-  // NOTE: update Safari logic if 'tabs' permission is ever added to manifest
-  if (tabs && tabs[0] && tabs[0].url) {
-    return tabs[0].url;
-  } else {
-    return false;
-  }
-}
-
-/**
- * @returns {Promise<Boolean>}
- */
-async function shouldShowPermissionsPrompt() {
-  let has_host_permissions = await hasHostPermissions();
-  let has_active_tab_permissions = await getActiveTabUrl();
-
-  return !has_host_permissions && !has_active_tab_permissions;
+async function getHostPermissions() {
+  let permissions = await chrome.permissions.getAll();
+  return permissions.origins || [];
 }
 
 /**
@@ -135,10 +106,8 @@ function debounce(func, wait, immediate) {
 export {
   cloneObj,
   debounce,
-  getActiveTabUrl,
+  getHostPermissions,
   getPlatformOs,
-  hasHostPermissions,
   isObject,
-  shouldShowPermissionsPrompt,
   syncRulesets,
 };

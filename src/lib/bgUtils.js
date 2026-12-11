@@ -16,21 +16,27 @@
  */
 
 import platform from "./platform.js";
-import { hasHostPermissions, getPlatformOs } from "./utils.js";
+import { getHostPermissions, getPlatformOs } from "./utils.js";
 
 let WELCOME_PAGE_URLS = {
-  basic: "https://supporters.eff.org/donate/thanks-installing-just-the-links",
+  default: "https://supporters.eff.org/donate/thanks-installing-just-the-links",
   ios: "https://www.eff.org/pages/finish-setting-just-links-ios",
   macos: "https://www.eff.org/pages/finish-setting-just-links"
 };
 
 async function openWelcomePageMaybe() {
   if (platform.platform == "safari") {
-    let has_google_bing_permissions = await hasHostPermissions();
+    let hostPatterns = await getHostPermissions();
+    let os = await getPlatformOs();
 
-    if (!has_google_bing_permissions) {
-      let os = await getPlatformOs();
-
+    if (hostPatterns.length) {
+      // Safari and at least some host permissions already granted
+      if (os != "ios") {
+        // don't show the welcome page on iOS unless we really have to
+        chrome.tabs.create({ url: WELCOME_PAGE_URLS.default });
+      }
+    } else {
+      // Safari and no host permissions at all (default state)
       if (os == "ios") {
         chrome.tabs.create({ url: WELCOME_PAGE_URLS.ios });
       } else {
@@ -41,7 +47,7 @@ async function openWelcomePageMaybe() {
   } else {
     let os = await getPlatformOs();
     if (os != "android") {
-      chrome.tabs.create({ url: WELCOME_PAGE_URLS.basic });
+      chrome.tabs.create({ url: WELCOME_PAGE_URLS.default });
     }
   }
 }

@@ -18,7 +18,7 @@
 import managed from "./lib/managed.js";
 import platform from "./lib/platform.js";
 import storage from "./lib/storage.js";
-import { cloneObj, getPlatformOs, getActiveTabUrl, hasHostPermissions } from "./lib/utils.js";
+import { cloneObj, getHostPermissions, getPlatformOs } from "./lib/utils.js";
 
 let DEFAULT_STATE = {
   enabled: true
@@ -40,17 +40,17 @@ document.addEventListener("DOMContentLoaded", async function () {
     enabledSummary.textContent = (currentState.enabled ? active_status : inactive_status);
 
     if (platform.platform == "safari" && currentState.enabled) {
-      let has_google_bing_permissions = await hasHostPermissions();
-      if (!has_google_bing_permissions) {
-        let active_tab = await getActiveTabUrl();
-        if (active_tab) {
-          // NOTE: Could be more robust, the status text won't update when the active tab is a google or bing subdomain
-          if (active_tab.startsWith('https://www.google.com/')) {
-            enabledSummary.textContent = chrome.i18n.getMessage('popup_status_google_enabled');
-          } else if (active_tab.startsWith('https://www.bing.com/')) {
-            enabledSummary.textContent = chrome.i18n.getMessage('popup_status_bing_enabled');
-          }
-        }
+      let hostPatterns = await getHostPermissions();
+
+      let bing = hostPatterns.includes("*://www.bing.com/*") ||
+        hostPatterns.includes("*://*.bing.com/*");
+      let google = hostPatterns.includes("*://www.google.com/*") ||
+        hostPatterns.includes("*://*.google.com/*");
+
+      if (google && !bing) {
+        enabledSummary.textContent = chrome.i18n.getMessage('popup_status_google_enabled');
+      } else if (bing && !google) {
+        enabledSummary.textContent = chrome.i18n.getMessage('popup_status_bing_enabled');
       }
     }
   }
@@ -99,24 +99,25 @@ document.addEventListener("DOMContentLoaded", async function () {
     let os = await getPlatformOs();
 
     if (is_safari) {
-      let has_google_bing_permissions = await hasHostPermissions();
-      if (!has_google_bing_permissions) {
-        let active_tab = await getActiveTabUrl();
-        if (active_tab) {
-          // If extension is missing full permissions but has access to the active tab, user should be able to toggle blocking on and off for the search engine they're actively using
-          // Don't show the permissions nudge on the popup and clear the "!" badge text
-          chrome.action.setBadgeText({ text: "" });
-        } else {
-          document.body.classList.add("permissions-prompt");
-          if (os != "ios") {
-            let button = /** @type {HTMLButtonElement} */ (document.getElementById("permissions-button"));
-            button.addEventListener("click", function () {
-              chrome.runtime.sendNativeMessage(
-                "org.EFF.just-links.Extension",
-                "openExtensionSettingsPage"
-              );
-            });
-          }
+      let hostPatterns = await getHostPermissions();
+      if (hostPatterns.length) {
+        // don't show the permissions nudge on the popup
+        // and clear the "!" badge text
+        chrome.action.setBadgeText({ text: "" });
+
+      } else {
+        document.body.classList.add("permissions-prompt");
+
+        if (os != "ios") {
+          chrome.action.setBadgeBackgroundColor({ color: "#cc0000" });
+          chrome.action.setBadgeText({ text: "!" });
+
+          let button = /** @type {HTMLButtonElement} */ (document.getElementById("permissions-button"));
+          button.addEventListener("click", function () {
+            chrome.runtime.sendNativeMessage(
+              "org.EFF.just-links.Extension",
+              "openExtensionSettingsPage");
+          });
         }
       }
     }
