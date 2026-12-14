@@ -2,7 +2,7 @@
 
 Just the Links is a free browser extension that blocks AI search summaries on Google and Bing. Made by member-supported digital rights nonprofit [EFF](https://www.eff.org/). Take back control of your search by [installing Just the Links](https://www.eff.org/pages/just-links)!
 
-To learn more, see [the FAQ](https://www.eff.org/pages/just-links#faq) on Just the Links' homepage.
+To learn more, see our [announcement blog](https://www.eff.org/deeplinks/2026/12/just-links-giving-you-control-over-ai-overviews) or [the FAQ](https://www.eff.org/pages/just-links#faq) on Just the Links' homepage.
 
 
 ## Installing
