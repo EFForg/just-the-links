@@ -2,8 +2,8 @@
     "type": "object",
     "properties": {
         "removePopupToggle": {
-            "title": "Remove functionality toggle from popup",
-            "description": "If set to false then remove the toggle that lets you disable extension functionality from the extension popup.",
+            "title": "Disable the popup toggle",
+            "description": "If set to true then disable the toggle that lets you turn off Just the Links from its popup.",
             "type": "boolean"
         },
         "showIntroPage": {
