@@ -19,7 +19,7 @@ import managed from "./lib/managed.js";
 import platform from "./lib/platform.js";
 import storage from "./lib/storage.js";
 import { openWelcomePageMaybe } from "./lib/bgUtils.js";
-import { debounce, getPlatformOs, shouldShowPermissionsPrompt, syncRulesets } from "./lib/utils.js";
+import { debounce, getHostPermissions, getPlatformOs, syncRulesets } from "./lib/utils.js";
 
 let ext = {
   initialized: false,
@@ -115,7 +115,8 @@ function onMessage(request, sender, sendResponse) {
 
 async function onPermissionsChange() {
   let prev_value = ext.showPermissionsPrompt,
-    show_permissions_prompt = await shouldShowPermissionsPrompt();
+    hostPatterns = await getHostPermissions(),
+    show_permissions_prompt = !hostPatterns.length;
 
   ext.showPermissionsPrompt = show_permissions_prompt;
 
