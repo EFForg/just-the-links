@@ -57,7 +57,11 @@ let syncState = debounce(async function (userPrefs) {
         if (!userPrefs.enabled) {
           let params = new URLSearchParams(urlObj.search);
           if (google) {
-            params.delete('tbs');
+            // Google also uses tbs for search filters such as
+            // "Past 24 hours" and "Verbatim"; remove only our value
+            if (params.get('tbs') === '1') {
+              params.delete('tbs');
+            }
           } else if (bing) {
             params.delete('noAI');
           }
@@ -132,6 +136,24 @@ async function onPermissionsChange() {
   }
 }
 
+/**
+ * Keep Just the Links on while an administrator has disabled the popup toggle.
+ *
+ * Without this, a user who had turned Just the Links off before the policy
+ * arrived would stay locked in the off state.
+ *
+ * @param {?Object} managedStore
+ */
+async function enforceManagedPolicy(managedStore) {
+  if (!managedStore || !managedStore.removePopupToggle) {
+    return;
+  }
+
+  let userPrefs = { enabled: true };
+  await storage.saveStore({ userPrefs });
+  await syncRulesets(userPrefs);
+}
+
 async function init() {
   let version = chrome.runtime.getManifest().version,
     prev_version = null;
@@ -162,15 +184,18 @@ async function init() {
     console.error("Failed to read from extension storage, try reinstalling to fix");
   }
 
+  let managedStore = null;
+  if (chrome.storage.managed) {
+    // on first run, getStore polls to work around a Chromium bug
+    managedStore = await managed.getStore(["removePopupToggle", "showIntroPage"], ext.isFirstRun);
+  }
+
   if (ext.isFirstRun) {
     console.log("New installation");
 
     let welcome_page_override = false;
-    if (chrome.storage.managed) {
-      let managedStore = await managed.getStore(["showIntroPage"], true);
-      if (managedStore && Object.hasOwn(managedStore, "showIntroPage")) {
-        welcome_page_override = !managedStore.showIntroPage;
-      }
+    if (managedStore && Object.hasOwn(managedStore, "showIntroPage")) {
+      welcome_page_override = !managedStore.showIntroPage;
     }
     if (!welcome_page_override) {
       openWelcomePageMaybe();
@@ -180,9 +205,11 @@ async function init() {
     console.log("New version");
 
     if (store && store.userPrefs) {
-      syncRulesets(store.userPrefs);
+      await syncRulesets(store.userPrefs);
     }
   }
+
+  await enforceManagedPolicy(managedStore);
 
   let os = await getPlatformOs();
   // Add warning to toolbar icon on macOS Safari when the extension lacks permissions for Google AND Bing
@@ -192,9 +219,27 @@ async function init() {
     await onPermissionsChange();
   }
 
+  // Firefox treats host permissions as optional, and users can revoke them
+  if (platform.platform == "firefox") {
+    await onPermissionsChange();
+  }
+
   ext.initialized = true;
 }
 
 init();
 
 chrome.runtime.onMessage.addListener(onMessage);
+
+// Apply the policy when an administrator sets it after installation
+chrome.storage.onChanged.addListener(function (changes, areaName) {
+  if (areaName == "managed" && changes.removePopupToggle && changes.removePopupToggle.newValue) {
+    enforceManagedPolicy({ removePopupToggle: true });
+  }
+});
+
+// Register at the top level so that these events can wake the background page
+if (platform.platform == "firefox") {
+  chrome.permissions.onAdded.addListener(onPermissionsChange);
+  chrome.permissions.onRemoved.addListener(onPermissionsChange);
+}

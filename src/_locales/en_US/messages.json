@@ -39,6 +39,18 @@
         "message": "Active on Google; Inactive on Bing",
         "description": "Subheading in the popup. Shown on Safari when only Google host permissions have been granted"
     },
+    "popup_managed_note": {
+        "message": "Your administrator keeps Just the Links on.",
+        "description": "Shown in the popup when an administrator has disabled the toggle"
+    },
+    "popup_grant_access_text": {
+        "message": "Just the Links needs access to Google and Bing to block AI search summaries.",
+        "description": "Shown in the popup on Firefox when the extension lacks host permissions"
+    },
+    "popup_grant_access_button": {
+        "message": "Allow access",
+        "description": "Button in the popup on Firefox that asks for access to Google and Bing"
+    },
     "popup_donate": {
         "message": "Donate to EFF—a nonprofit defending your rights online",
         "description": "A link in the popup footer"
