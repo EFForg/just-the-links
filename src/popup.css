@@ -143,6 +143,37 @@ header {
 .switch input:checked + .slider::before {
     transform: translateX(22px);
 }
+.switch input:disabled + .slider {
+    cursor: default;
+    opacity: 0.6;
+}
+body.managed #enabled-control {
+    cursor: default;
+}
+
+#managed-note {
+    display: none;
+    font-size: 14px;
+    margin: 10px 0 0;
+    text-align: center;
+}
+body.managed #managed-note {
+    display: block;
+}
+
+#grant-access {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 10px 4px 0;
+}
+body.grant-access #grant-access {
+    display: flex;
+}
+#grant-access p {
+    margin: 10px 0 0;
+}
 
 footer {
     font-size: 14px;
@@ -172,7 +203,7 @@ footer {
     font-size: 18px;
     font-weight: bold;
 }
-#permissions-button {
+#permissions-button, #grant-access-button {
     width: fit-content;
     margin-top: 20px;
     margin-bottom: 15px;
@@ -187,7 +218,7 @@ footer {
     align-self: center;
     font-weight: bold;
 }
-#permissions-button:hover {
+#permissions-button:hover, #grant-access-button:hover {
     background-color: #ce0000;
 }
 body.ios-safari #permissions-button {

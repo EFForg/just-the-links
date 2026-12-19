@@ -18,7 +18,7 @@
 import managed from "./lib/managed.js";
 import platform from "./lib/platform.js";
 import storage from "./lib/storage.js";
-import { cloneObj, getPlatformOs, getActiveTabUrl, hasHostPermissions } from "./lib/utils.js";
+import { HOST_PERMISSIONS, cloneObj, getPlatformOs, getActiveTabUrl, getHostAccess, hasHostPermissions } from "./lib/utils.js";
 
 let DEFAULT_STATE = {
   enabled: true
@@ -53,6 +53,18 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
       }
     }
+
+    // Firefox users can grant access to one site and not the other
+    if (platform.platform == "firefox" && currentState.enabled) {
+      let access = await getHostAccess();
+      if (!access.google && !access.bing) {
+        enabledSummary.textContent = inactive_status;
+      } else if (!access.google) {
+        enabledSummary.textContent = chrome.i18n.getMessage('popup_status_bing_enabled');
+      } else if (!access.bing) {
+        enabledSummary.textContent = chrome.i18n.getMessage('popup_status_google_enabled');
+      }
+    }
   }
 
   function syncState() {
@@ -73,15 +85,17 @@ document.addEventListener("DOMContentLoaded", async function () {
       // failed to read from storage, disable toggle
       toggle.disabled = true;
     }
-    renderState();
-
     if (chrome.storage.managed) {
       let managedStore = await managed.getStore(["removePopupToggle"]);
       if (managedStore && managedStore.removePopupToggle) {
-        // TODO styling
+        // the background page keeps Just the Links on under this policy
+        currentState.enabled = true;
         toggle.disabled = true;
+        document.body.classList.add("managed");
       }
     }
+
+    renderState();
 
     toggle.addEventListener("change", function () {
       currentState.enabled = this.checked;
@@ -119,6 +133,20 @@ document.addEventListener("DOMContentLoaded", async function () {
           }
         }
       }
+    }
+
+    if (platform.platform == "firefox" && !(await hasHostPermissions())) {
+      document.body.classList.add("grant-access");
+      let button = /** @type {HTMLButtonElement} */ (document.getElementById("grant-access-button"));
+      button.addEventListener("click", function () {
+        // Firefox requires request() to run directly from the click, before any await
+        chrome.permissions.request({ origins: HOST_PERMISSIONS }).then(granted => {
+          if (granted) {
+            document.body.classList.remove("grant-access");
+            renderState();
+          }
+        });
+      });
     }
 
     if (is_safari && os == "ios") {

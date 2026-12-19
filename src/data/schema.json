@@ -3,7 +3,7 @@
     "properties": {
         "removePopupToggle": {
             "title": "Disable the popup toggle",
-            "description": "If set to true then disable the toggle that lets you turn off Just the Links from its popup.",
+            "description": "If set to true, Just the Links stays on and users cannot turn it off from its popup.",
             "type": "boolean"
         },
         "showIntroPage": {

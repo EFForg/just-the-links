@@ -15,8 +15,12 @@
  * along with Just the Links.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import platform from "./platform.js";
+
 let RULESET_IDS = ["google", "bing"];
-let HOST_PERMISSIONS = ["*://www.bing.com/*", "*://www.google.com/*"];
+let GOOGLE_HOST_PERMISSION = "*://www.google.com/*";
+let BING_HOST_PERMISSION = "*://www.bing.com/*";
+let HOST_PERMISSIONS = [BING_HOST_PERMISSION, GOOGLE_HOST_PERMISSION];
 
 async function syncRulesets(state) {
   let enableRulesetIds = [];
@@ -40,6 +44,18 @@ async function syncRulesets(state) {
 async function hasHostPermissions() {
   let has_google_bing_permissions = await chrome.permissions.contains({ origins: HOST_PERMISSIONS });
   return has_google_bing_permissions;
+}
+
+/**
+ * Check host permissions for Google and Bing separately
+ *
+ * @returns {Promise<{google: Boolean, bing: Boolean}>}
+ */
+async function getHostAccess() {
+  return {
+    google: await chrome.permissions.contains({ origins: [GOOGLE_HOST_PERMISSION] }),
+    bing: await chrome.permissions.contains({ origins: [BING_HOST_PERMISSION] }),
+  };
 }
 
 /**
@@ -68,10 +84,18 @@ async function getActiveTabUrl() {
  * @returns {Promise<Boolean>}
  */
 async function shouldShowPermissionsPrompt() {
-  let has_host_permissions = await hasHostPermissions();
-  let has_active_tab_permissions = await getActiveTabUrl();
+  if (await hasHostPermissions()) {
+    return false;
+  }
 
-  return !has_host_permissions && !has_active_tab_permissions;
+  // Safari can grant access one site at a time,
+  // so access to the active tab is enough there
+  if (platform.platform == "safari") {
+    let has_active_tab_permissions = await getActiveTabUrl();
+    return !has_active_tab_permissions;
+  }
+
+  return true;
 }
 
 /**
@@ -133,9 +157,11 @@ function debounce(func, wait, immediate) {
 }
 
 export {
+  HOST_PERMISSIONS,
   cloneObj,
   debounce,
   getActiveTabUrl,
+  getHostAccess,
   getPlatformOs,
   hasHostPermissions,
   isObject,
