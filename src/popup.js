@@ -24,8 +24,10 @@ let DEFAULT_STATE = {
   enabled: true
 };
 
-let active_status = chrome.i18n.getMessage('popup_status_enabled'),
-  inactive_status = chrome.i18n.getMessage('popup_status_disabled');
+let summary_on = chrome.i18n.getMessage('popup_status_enabled'),
+  summary_off = chrome.i18n.getMessage('popup_status_disabled'),
+  summary_google_only = chrome.i18n.getMessage('popup_status_google_enabled'),
+  summary_bing_only = chrome.i18n.getMessage('popup_status_bing_enabled');
 
 document.addEventListener("DOMContentLoaded", async function () {
   let toggle = /** @type {HTMLInputElement} */ (document.getElementById("enabled")),
@@ -37,8 +39,9 @@ document.addEventListener("DOMContentLoaded", async function () {
 
   async function renderState() {
     toggle.checked = currentState.enabled;
-    enabledSummary.textContent = (currentState.enabled ? active_status : inactive_status);
+    enabledSummary.textContent = (currentState.enabled ? summary_on : summary_off);
 
+    // Safari users might grant permissions on one site only
     if (platform.platform == "safari" && currentState.enabled) {
       let hostPatterns = await getHostPermissions();
 
@@ -48,9 +51,9 @@ document.addEventListener("DOMContentLoaded", async function () {
         hostPatterns.includes("*://*.google.com/*");
 
       if (google && !bing) {
-        enabledSummary.textContent = chrome.i18n.getMessage('popup_status_google_enabled');
+        enabledSummary.textContent = summary_google_only;
       } else if (bing && !google) {
-        enabledSummary.textContent = chrome.i18n.getMessage('popup_status_bing_enabled');
+        enabledSummary.textContent = summary_bing_only;
       }
     }
   }
